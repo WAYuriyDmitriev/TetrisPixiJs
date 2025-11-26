@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetris Game with Custom Shapes</title>
+  <script type="module" crossorigin src="./assets/main-DzB3iQ85.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-COtCbEMi.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>Tetris Game</h1>
+            <div class="game-controls">
+                <button id="startBtn">Start Game</button>
+                <button id="pauseBtn">Pause</button>
+                <button id="resetBtn">Reset</button>
+                <button id="customShapesBtn">Custom Shapes</button>
+                <button id="soundBtn">🔊 Sound On</button>
+            </div>
+        </header>
+        
+        <main class="game-main">
+            <div class="game-board-container">
+                <div id="gameCanvas"></div>
+                <div class="game-info">
+                    <div class="score-display">
+                        <h3>Score</h3>
+                        <span id="score">0</span>
+                    </div>
+                    <div class="level-display">
+                        <h3>Level</h3>
+                        <span id="level">1</span>
+                    </div>
+                    <div class="lines-display">
+                        <h3>Lines</h3>
+                        <span id="lines">0</span>
+                    </div>
+                    <div class="next-piece-display">
+                        <h3>Next Piece</h3>
+                        <div id="nextPieceCanvas"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="shape-editor" id="shapeEditor" style="display: none;">
+                <h2>Custom Shape Editor</h2>
+                <div class="editor-controls">
+                    <button id="newShapeBtn">New Shape</button>
+                    <button id="saveShapeBtn">Save Shape</button>
+                    <button id="clearEditorBtn">Clear</button>
+                </div>
+                <div class="editor-grid">
+                    <div id="editorCanvas"></div>
+                </div>
+                <div class="shape-list">
+                    <h3>Saved Shapes</h3>
+                    <div id="savedShapesList"></div>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="game-footer">
+            <div class="instructions">
+                <h3>Controls</h3>
+                <p>← → : Move left/right</p>
+                <p>↓ : Soft drop</p>
+                <p>↑ : Rotate</p>
+                <p>Space : Hard drop</p>
+                <p>P : Pause</p>
+            </div>
+        </footer>
+    </div>
+    
+</body>
+</html>
