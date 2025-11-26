@@ -1,0 +1,41 @@
+{
+  "name": "tetris-game",
+  "version": "1.0.0",
+  "description": "Tetris game with custom shapes using PixiJS",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "lint": "eslint src --ext .ts,.tsx",
+    "lint:fix": "eslint src --ext .ts,.tsx --fix",
+    "serve": "vite preview --port 3000",
+    "clean": "rimraf dist",
+    "deploy": "npm run build && gh-pages -d dist"
+  },
+  "keywords": [
+    "tetris",
+    "game",
+    "pixijs",
+    "typescript",
+    "custom-shapes"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.54.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-prettier": "^5.0.1",
+    "gh-pages": "^6.1.1",
+    "prettier": "^3.1.0",
+    "rimraf": "^5.0.5",
+    "typescript": "^5.3.0",
+    "vite": "^5.0.0"
+  },
+  "dependencies": {
+    "pixi.js": "^7.4.2"
+  }
+}
