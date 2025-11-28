@@ -286,6 +286,27 @@ body {
     font-size: 14px;
 }
 
+.keyboard-controls,
+.touch-controls {
+    display: inline-block;
+    vertical-align: top;
+    margin: 0 15px;
+    text-align: left;
+}
+
+.keyboard-controls p strong,
+.touch-controls p strong {
+    color: #ff6b6b;
+}
+
+/* Touch-friendly game canvas */
+#gameCanvas {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
     .game-container {
@@ -317,6 +338,25 @@ body {
     .shape-editor {
         min-width: auto;
         width: 100%;
+    }
+
+    .keyboard-controls,
+    .touch-controls {
+        display: block;
+        margin: 10px 0;
+        text-align: center;
+    }
+
+    /* Hide keyboard controls on mobile, show touch controls */
+    .keyboard-controls {
+        display: none;
+    }
+}
+
+/* Show keyboard controls on desktop, hide touch on large screens */
+@media (min-width: 769px) {
+    .touch-controls {
+        display: none;
     }
 }
 

@@ -209,6 +209,7 @@ class TetrisGame {
     if (clearEditorBtn) clearEditorBtn.addEventListener('click', () => this.clearEditor());
 
     document.addEventListener('keydown', e => this.handleKeyPress(e));
+    this.setupTouchControls();
 
     if (this.app) {
       this.app.ticker.add(() => this.gameLoop());
@@ -244,6 +245,75 @@ class TetrisGame {
         e.preventDefault();
         this.togglePause();
         break;
+    }
+  }
+
+  private touchStartX = 0;
+  private touchStartY = 0;
+  private touchEndX = 0;
+  private touchEndY = 0;
+  private readonly minSwipeDistance = 30;
+
+  private setupTouchControls(): void {
+    const gameCanvas = document.getElementById('gameCanvas');
+    if (!gameCanvas) return;
+
+    gameCanvas.addEventListener('touchstart', (e: TouchEvent) => {
+      e.preventDefault();
+      this.touchStartX = e.touches[0].clientX;
+      this.touchStartY = e.touches[0].clientY;
+    }, { passive: false });
+
+    gameCanvas.addEventListener('touchmove', (e: TouchEvent) => {
+      e.preventDefault();
+    }, { passive: false });
+
+    gameCanvas.addEventListener('touchend', (e: TouchEvent) => {
+      e.preventDefault();
+      this.touchEndX = e.changedTouches[0].clientX;
+      this.touchEndY = e.changedTouches[0].clientY;
+      this.handleSwipe();
+    }, { passive: false });
+  }
+
+  private handleSwipe(): void {
+    if (this.gameState !== 'playing' || !this.board || !this.currentPiece) return;
+
+    const deltaX = this.touchEndX - this.touchStartX;
+    const deltaY = this.touchEndY - this.touchStartY;
+    const absDeltaX = Math.abs(deltaX);
+    const absDeltaY = Math.abs(deltaY);
+
+    // Check if swipe is long enough
+    if (absDeltaX < this.minSwipeDistance && absDeltaY < this.minSwipeDistance) {
+      // Tap detected - rotate piece
+      this.rotatePiece();
+      return;
+    }
+
+    // Determine swipe direction
+    if (absDeltaX > absDeltaY) {
+      // Horizontal swipe
+      if (deltaX > 0) {
+        // Swipe right
+        this.movePiece(1, 0);
+      } else {
+        // Swipe left
+        this.movePiece(-1, 0);
+      }
+    } else {
+      // Vertical swipe
+      if (deltaY > 0) {
+        // Swipe down
+        if (absDeltaY > this.minSwipeDistance * 3) {
+          // Long swipe down - hard drop
+          this.hardDrop();
+        } else {
+          // Short swipe down - soft drop
+          this.movePiece(0, 1);
+        }
+      }
+      // Swipe up is ignored (or could be used for hold/swap feature)
     }
   }
 
